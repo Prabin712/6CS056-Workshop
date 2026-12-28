@@ -51,11 +51,19 @@
         required
     />
 
-    <button type="submit" class="btn btn-primary">
-        {{ $buttonText }}
-    </button>
+    <div class="flex flex-col sm:flex-row gap-3 mt-6">
+        <button
+            type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md font-medium transition cursor-pointer"
+        >
+            {{ $buttonText }}
+        </button>
 
-    <a href="{{ route('students.index') }}" class="btn btn-secondary">
-        Cancel
-    </a>
+        <a
+            href="{{ route('students.index') }}"
+            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-5 py-2 rounded-md font-medium text-center transition"
+        >
+            Cancel
+        </a>
+    </div>
 </form>

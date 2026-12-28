@@ -1,61 +1,91 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Student Management</h1>
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">
+                Student Management
+            </h1>
+            <p class="text-gray-500 mt-1">
+                Manage all registered students here.
+            </p>
+        </div>
 
-    <p>Manage all registered students here.</p>
-
-    <a href="{{ route('students.create') }}" class="btn btn-primary">
-        Add New Student
-    </a>
-
-    <br><br>
-
-    <!-- Student Search -->
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search by name, email or phone..."
-        >
+        <a href="{{ route('students.create') }}"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md font-medium text-center transition">
+            Add New Student
+        </a>
     </div>
 
-    <br>
+    <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 sm:p-6">
 
-    <!-- Student Table -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Age</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <!-- Student Search -->
+        <div class="mb-6">
+            <label for="student-search"
+                   class="block text-sm font-medium text-gray-700 mb-2">
+                Search Students
+            </label>
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="6">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search by name, email or phone..."
+                class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+            >
+        </div>
 
-    <br>
+        <!-- Responsive Student Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-sm text-left text-gray-700">
 
-    <!-- Pagination -->
-    <div id="student-pagination">
-        <button type="button" id="student-previous" disabled>
-            Previous
-        </button>
+                <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+                    <tr>
+                        <th class="px-4 py-3">ID</th>
+                        <th class="px-4 py-3">Name</th>
+                        <th class="px-4 py-3">Email</th>
+                        <th class="px-4 py-3">Phone</th>
+                        <th class="px-4 py-3">Age</th>
+                        <th class="px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
 
-        <span id="student-page">Page 1</span>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="6" class="px-4 py-6 text-center text-gray-500">
+                            Loading students...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <button type="button" id="student-next" disabled>
-            Next
-        </button>
+        <!-- Pagination -->
+        <div id="student-pagination"
+             class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+
+            <button
+                type="button"
+                id="student-previous"
+                disabled
+                class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-md transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+                Previous
+            </button>
+
+            <span id="student-page" class="text-sm font-medium text-gray-600">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="student-next"
+                disabled
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+                Next
+            </button>
+        </div>
+
     </div>
 
     <script>
@@ -112,38 +142,48 @@
                 if (students.length === 0) {
                     tableBody.innerHTML = `
                         <tr>
-                            <td colspan="6">No students found.</td>
+                            <td colspan="6" class="px-4 py-6 text-center text-gray-500">
+                                No students found.
+                            </td>
                         </tr>
                     `;
                     return;
                 }
 
                 tableBody.innerHTML = students.map(student => `
-                    <tr>
-                        <td>${Number(student.id)}</td>
-                        <td>${escapeHTML(student.name)}</td>
-                        <td>${escapeHTML(student.email)}</td>
-                        <td>${escapeHTML(student.phone)}</td>
-                        <td>${calculateAge(student.date_of_birth)}</td>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-3">${Number(student.id)}</td>
+                        <td class="px-4 py-3 font-medium">${escapeHTML(student.name)}</td>
+                        <td class="px-4 py-3">${escapeHTML(student.email)}</td>
+                        <td class="px-4 py-3">${escapeHTML(student.phone)}</td>
+                        <td class="px-4 py-3">${calculateAge(student.date_of_birth)}</td>
 
-                        <td>
-                            <a href="/students/${Number(student.id)}"
-                               class="btn btn-primary">View</a>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center gap-2">
+                                <a href="/students/${Number(student.id)}"
+                                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition">
+                                    View
+                                </a>
 
-                            <a href="/students/${Number(student.id)}/edit"
-                               class="btn btn-secondary">Edit</a>
+                                <a href="/students/${Number(student.id)}/edit"
+                                   class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-1 rounded transition">
+                                    Edit
+                                </a>
 
-                            <form method="POST"
-                                  action="/students/${Number(student.id)}"
-                                  style="display:inline">
+                                <form method="POST"
+                                      action="/students/${Number(student.id)}">
 
-                                <input type="hidden" name="_token"
-                                    value="${escapeHTML(document.querySelector('meta[name=csrf-token]')?.content || '')}">
+                                    <input type="hidden" name="_token"
+                                        value="${escapeHTML(document.querySelector('meta[name=csrf-token]')?.content || '')}">
 
-                                <input type="hidden" name="_method" value="DELETE">
+                                    <input type="hidden" name="_method" value="DELETE">
 
-                                <button type="submit">Delete</button>
-                            </form>
+                                    <button type="submit"
+                                        class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded transition">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 `).join('');
@@ -205,7 +245,7 @@
 
                     tableBody.innerHTML = `
                         <tr>
-                            <td colspan="6">
+                            <td colspan="6" class="px-4 py-6 text-center text-red-600">
                                 Something went wrong. Please try again.
                             </td>
                         </tr>
