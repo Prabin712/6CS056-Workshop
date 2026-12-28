@@ -8,12 +8,49 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    // Display all students
+    // Display student dashboard
     public function index()
     {
-        $students = Student::all();
+        return view('student.index');
+    }
 
-        return view('student.index', compact('students'));
+    // Return student data with search and pagination
+    public function data(Request $request)
+    {
+        $search = $request->input('search', '');
+
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        $total = (clone $query)->count();
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        $page = max(1, min(
+            (int) $request->input('page', 1),
+            $lastPage
+        ));
+
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 
     // Display student registration form
